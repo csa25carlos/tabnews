@@ -7,17 +7,7 @@ const query = async (queryObject) => {
     user: process.env.POSTGRES_USER,
     database: process.env.POSTGRES_DB,
     password: process.env.POSTGRES_PASSWORD,
-    ssl: process.env.NODE_ENV === "development" ? false : true,
-  });
-
-  console.log("ENVIRONMENT ---> ", process.env.NODE_ENV);
-
-  console.log("Postgres credentials --->", {
-    host: process.env.POSTGRES_HOST,
-    port: process.env.POSTGRES_PORT,
-    user: process.env.POSTGRES_USER,
-    database: process.env.POSTGRES_DB,
-    password: process.env.POSTGRES_PASSWORD,
+    ssl: getSSLValues(),
   });
 
   try {
@@ -30,6 +20,10 @@ const query = async (queryObject) => {
   } finally {
     await client.end();
   }
+};
+
+const getSSLValues = () => {
+  return process.env.NODE_ENV === "development" ? false : true;
 };
 
 export default {
